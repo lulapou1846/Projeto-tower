@@ -1,0 +1,98 @@
+
+{
+  "name": "produtos",
+  "options": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": ["codigo", "descricao", "tipo", "categoria", "unidade", "custoProdução", "custoOperacional", "custoMateriasPrimas", "despesas", "margemLucro", "precoFinal", "qtdEmbalagem", "custoEmbalagem", "custoUnitario", "creator", "createdAt", "updatedAt"],
+        "properties": {
+          "codigo": {
+            "bsonType": "string",
+            "description": "Código único do produto"
+          },
+          "descricao": {
+            "bsonType": "string",
+            "description": "Descrição detalhada do produto"
+          },
+          "tipo": {
+            "bsonType": "string",
+            "enum": ["materia-prima", "produto-acabado", "componente", "insumo"],
+            "description": "Tipo do produto"
+          },
+          "categoria": {
+            "bsonType": "string",
+            "description": "Categoria do produto"
+          },
+          "unidade": {
+            "bsonType": "string",
+            "enum": ["kg", "litros", "unidade", "metros", "toneladas"],
+            "description": "Unidade de medida"
+          },
+          "custoProdução": {
+            "bsonType": "number",
+            "minimum": 0,
+            "description": "Custo de produção"
+          },
+          "custoOperacional": {
+            "bsonType": "number",
+            "minimum": 0,
+            "description": "Custo operacional"
+          },
+          "custoMateriasPrimas": {
+            "bsonType": "number",
+            "minimum": 0,
+            "description": "Custo de matérias-primas"
+          },
+          "despesas": {
+            "bsonType": "number",
+            "minimum": 0,
+            "description": "Despesas gerais"
+          },
+          "margemLucro": {
+            "bsonType": "number",
+            "minimum": 0,
+            "description": "Margem de lucro em percentual"
+          },
+          "precoFinal": {
+            "bsonType": "number",
+            "minimum": 0,
+            "description": "Preço final calculado"
+          },
+          "qtdEmbalagem": {
+            "bsonType": "int",
+            "minimum": 1,
+            "description": "Quantidade por embalagem"
+          },
+          "custoEmbalagem": {
+            "bsonType": "number",
+            "minimum": 0,
+            "description": "Custo da embalagem"
+          },
+          "custoUnitario": {
+            "bsonType": "number",
+            "minimum": 0,
+            "description": "Custo unitário calculado"
+          },
+          "creator": {
+            "bsonType": "string",
+            "description": "Criador do registro"
+          },
+          "createdAt": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Data de criação ISO 8601"
+          },
+          "updatedAt": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Data de atualização ISO 8601"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "validationLevel": "moderate",
+    "validationAction": "warn"
+  }
+}

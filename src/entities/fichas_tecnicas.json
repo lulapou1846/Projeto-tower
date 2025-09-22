@@ -1,0 +1,94 @@
+
+{
+  "name": "fichas_tecnicas",
+  "options": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": ["produtoId", "custoProdução", "custoOperacional", "custoMateriasPrimas", "despesas", "margemLucro", "faturamento", "percentualCustoProdução", "percentualCustoOperacional", "percentualCustoMateriasPrimas", "percentualDespesas", "status", "createdAt", "updatedAt"],
+        "properties": {
+          "produtoId": {
+            "bsonType": "string",
+            "description": "ID do produto relacionado"
+          },
+          "custoProdução": {
+            "bsonType": "number",
+            "minimum": 0,
+            "description": "Custo de produção"
+          },
+          "custoOperacional": {
+            "bsonType": "number",
+            "minimum": 0,
+            "description": "Custo operacional"
+          },
+          "custoMateriasPrimas": {
+            "bsonType": "number",
+            "minimum": 0,
+            "description": "Custo de matérias-primas"
+          },
+          "despesas": {
+            "bsonType": "number",
+            "minimum": 0,
+            "description": "Despesas gerais"
+          },
+          "margemLucro": {
+            "bsonType": "number",
+            "minimum": 0,
+            "description": "Margem de lucro em percentual"
+          },
+          "faturamento": {
+            "bsonType": "number",
+            "minimum": 0,
+            "description": "Faturamento total calculado"
+          },
+          "percentualCustoProdução": {
+            "bsonType": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Percentual do custo de produção"
+          },
+          "percentualCustoOperacional": {
+            "bsonType": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Percentual do custo operacional"
+          },
+          "percentualCustoMateriasPrimas": {
+            "bsonType": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Percentual do custo de matérias-primas"
+          },
+          "percentualDespesas": {
+            "bsonType": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Percentual das despesas"
+          },
+          "status": {
+            "bsonType": "string",
+            "enum": ["ativo", "inativo", "revisao"],
+            "description": "Status da ficha técnica"
+          },
+          "observacoes": {
+            "bsonType": "string",
+            "description": "Observações adicionais"
+          },
+          "createdAt": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Data de criação ISO 8601"
+          },
+          "updatedAt": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Data de atualização ISO 8601"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "validationLevel": "moderate",
+    "validationAction": "warn"
+  }
+}
